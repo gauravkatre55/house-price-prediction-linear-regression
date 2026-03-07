@@ -6,7 +6,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 # Load dataset
-df = pd.read_csv("data/house_prices.csv")
+df = pd.read_csv("housing.csv")
+df = pd.get_dummies(df, drop_first=True)
 
 print("First 5 rows of dataset:")
 print(df.head())
@@ -15,8 +16,8 @@ print("\nMissing Values:")
 print(df.isnull().sum())
 
 # CHANGE 'SalePrice' IF YOUR TARGET COLUMN NAME IS DIFFERENT
-X = df.drop("SalePrice", axis=1)
-y = df["SalePrice"]
+X = df.drop("price", axis=1)
+y = df["price"]
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(
